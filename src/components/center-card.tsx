@@ -22,23 +22,6 @@ export type CatalogCenter = {
 
 export const catalogCenters: CatalogCenter[] = [
   {
-    title: "Реабилитационный центр в Чехове",
-    titleLines: ["Реабилитационный центр", "в Чехове"],
-    course: "Курс от 2 до 9 месяцев",
-    place: "Московская область",
-    slides: [
-      { src: "/centers/narkolog/house.webp", className: "cover" },
-      { src: "/centers/narkolog/sauna.webp", className: "cover" },
-      { src: "/centers/narkolog/room.webp", className: "cover" },
-      { src: "/centers/narkolog/group.webp", className: "cover" },
-    ],
-    kind: "rehab",
-    dependencies: ["alco", "narco", "game"],
-    teen: false,
-    aftercare: true,
-    href: "/uchrezhdeniya/vyhod-est",
-  },
-  {
     title: "Образовательный центр в Троицке",
     titleLines: ["Образовательный центр", "в Троицке"],
     course: "Курс от 1 месяца",

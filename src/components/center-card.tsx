@@ -36,6 +36,7 @@ export const catalogCenters: CatalogCenter[] = [
     dependencies: ["alco", "narco", "game"],
     teen: false,
     aftercare: true,
+    href: "/uchrezhdeniya/skylab",
   },
   {
     title: "Образовательный центр в Троицке",

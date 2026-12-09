@@ -1,0 +1,82 @@
+import type { CenterPageData } from "@/content/centers/types";
+
+const cover = "absolute inset-0";
+
+export const skylabCenter: CenterPageData = {
+  title: "Реабилитационный центр в Троицке",
+  region: "Московская область",
+  facts: [
+    { label: "Направления:", value: "наркотическая, алкогольная, игровая зависимости, ПТСР, двойные диагнозы" },
+    { label: "Формат:", value: "анонимная социальная реабилитация с проживанием" },
+    { label: "Программа:", value: "12 шагов" },
+    { label: "Стоимость:", value: "от 80 000 ₽ / мес" },
+  ],
+  about: {
+    lead: "Анонимная социальная реабилитация в Троицком районе. Центр работает с наркотической, алкогольной и игровой зависимостью, посттравматическим стрессовым расстройством и двойными диагнозами.",
+    rest: "\n\nОснова программы — 12 шагов. Помимо групповой и индивидуальной работы в курс входят телесно-ориентированная терапия, профилактика срыва, семейные сессии с психологом и гонг-медитации.\n\nРезиденты живут в загородном доме: есть спортзал, баня, купель и комната медитаций. За время работы центра к нормальной жизни вернулось 300 человек.\n\nПосле основного курса действует постреабилитационная программа — специалисты продолжают сопровождать выпускников.",
+  },
+  amenities: [
+    { icon: "pool", label: "Купель" },
+    { icon: "bath", label: "Баня" },
+    { icon: "gym", label: "Спортзал" },
+    { icon: "territory", label: "Загородный дом" },
+    { icon: "dining", label: "Столовая", preview: false },
+    { icon: "group", label: "Комната медитаций", preview: false },
+  ],
+  schedule: [
+    { time: "08:00", event: "Подъём, зарядка" },
+    { time: "08:30", event: "Завтрак" },
+    { time: "09:00", event: "Утренняя группа" },
+    { time: "10:00", event: "Групповое занятие" },
+    { time: "11:00", event: "Лекция" },
+    { time: "12:00", event: "Индивидуальная терапия" },
+    { time: "13:00", event: "Обед" },
+    { time: "14:00", event: "Тихий час" },
+    { time: "15:00", event: "Групповая терапия" },
+    { time: "16:30", event: "Спортзал, прогулка" },
+    { time: "18:00", event: "Письменные задания по шагам" },
+    { time: "19:00", event: "Ужин" },
+    { time: "20:00", event: "Вечерняя группа, гонг-медитация" },
+    { time: "22:00", event: "Баня, купель" },
+    { time: "23:00", event: "Отбой" },
+  ],
+  staff: {
+    kind: "counts",
+    counts: [
+      { count: "1", role: "программный руководитель" },
+      { count: "4", role: "консультанта" },
+      { count: "2", role: "психолога" },
+      { count: "1", role: "врач-психиатр" },
+    ],
+  },
+  features: [
+    "Программа 12 шагов",
+    "Телесно-ориентированная терапия",
+    "Профилактика срыва",
+    "Семейные сессии с психологом",
+    "Гонг-медитации",
+    "Постреабилитационная программа",
+  ],
+  gallery: {
+    main: { src: "/centers/skylab/house.webp", alt: "Дом центра", frameClassName: cover },
+    topMiddle: { src: "/centers/skylab/dining.webp", alt: "Столовая", frameClassName: cover },
+    topRight: { src: "/centers/skylab/pool.webp", alt: "Купель", frameClassName: cover },
+    bottomMiddle: { src: "/centers/skylab/group.webp", alt: "Комната для занятий", frameClassName: cover },
+    more: { src: "/centers/skylab/bedroom.webp", alt: "Комната проживания", frameClassName: cover },
+    moreLabel: "+ 7 фотографий",
+    photos: [
+      { src: "/centers/skylab/house.webp", alt: "Дом центра" },
+      { src: "/centers/skylab/pool.webp", alt: "Купель" },
+      { src: "/centers/skylab/sauna.webp", alt: "Баня" },
+      { src: "/centers/skylab/dining.webp", alt: "Столовая" },
+      { src: "/centers/skylab/group.webp", alt: "Комната для занятий" },
+      { src: "/centers/skylab/billiard.webp", alt: "Бильярдная" },
+      { src: "/centers/skylab/bedroom.webp", alt: "Комната проживания" },
+      { src: "/centers/skylab/attic.webp", alt: "Комната на мансарде" },
+      { src: "/centers/skylab/hall.webp", alt: "Холл" },
+      { src: "/centers/skylab/lounge.webp", alt: "Зона отдыха" },
+      { src: "/centers/skylab/relax.webp", alt: "Гостиная" },
+      { src: "/centers/skylab/room.webp", alt: "Комната на двоих" },
+    ],
+  },
+};

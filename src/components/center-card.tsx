@@ -22,6 +22,22 @@ export type CatalogCenter = {
 
 export const catalogCenters: CatalogCenter[] = [
   {
+    title: "Реабилитационный центр в Троицке",
+    titleLines: ["Реабилитационный центр", "в Троицке"],
+    course: "Курс от 3 до 12 месяцев",
+    place: "Московская область",
+    slides: [
+      { src: "/centers/skylab/house.webp", className: "cover" },
+      { src: "/centers/skylab/pool.webp", className: "cover" },
+      { src: "/centers/skylab/dining.webp", className: "cover" },
+      { src: "/centers/skylab/bedroom.webp", className: "cover" },
+    ],
+    kind: "rehab",
+    dependencies: ["alco", "narco", "game"],
+    teen: false,
+    aftercare: true,
+  },
+  {
     title: "Образовательный центр в Троицке",
     titleLines: ["Образовательный центр", "в Троицке"],
     course: "Курс от 1 месяца",

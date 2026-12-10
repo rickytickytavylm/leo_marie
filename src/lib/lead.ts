@@ -1,4 +1,4 @@
-const LEAD_ENDPOINT = "https://leo-leads.rickytickytavylm.workers.dev";
+const LEAD_ENDPOINT = "https://leolead.ricksanchezlm7.workers.dev";
 
 export type LeadPayload = {
   form: string;

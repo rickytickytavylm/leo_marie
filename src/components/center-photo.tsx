@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { asset } from "@/lib/base-path";
 
 export type CenterSlide = {
@@ -34,7 +34,11 @@ export function CenterPhoto({
   const cover = slides.every((slide) => slide.className === "cover");
   const phase = phaseOf(slides[index].className);
 
+  const downX = useRef<number | null>(null);
+  const swiped = useRef(false);
+
   function scrub(event: React.PointerEvent<HTMLDivElement>) {
+    if (downX.current !== null && Math.abs(event.clientX - downX.current) > 8) swiped.current = true;
     const rect = event.currentTarget.getBoundingClientRect();
     const ratio = (event.clientX - rect.left) / rect.width;
     const next = Math.min(count - 1, Math.max(0, Math.floor(ratio * count)));
@@ -43,9 +47,26 @@ export function CenterPhoto({
 
   return (
     <div
-      className={`absolute top-[4px] right-[4px] left-[4px] overflow-hidden rounded-[10px] ${frameClassName}`}
+      className={`absolute top-[4px] right-[4px] left-[4px] touch-pan-y overflow-hidden rounded-[10px] ${frameClassName}`}
+      onPointerDown={(event) => {
+        downX.current = event.clientX;
+        swiped.current = false;
+      }}
       onPointerMove={scrub}
-      onPointerLeave={() => setIndex(0)}
+      onPointerUp={() => {
+        downX.current = null;
+      }}
+      onClickCapture={(event) => {
+        if (swiped.current) {
+          event.preventDefault();
+          event.stopPropagation();
+          swiped.current = false;
+        }
+      }}
+      onPointerLeave={(event) => {
+        downX.current = null;
+        if (event.pointerType === "mouse") setIndex(0);
+      }}
     >
       {cover ? (
         slides.map((slide, slideIndex) => (

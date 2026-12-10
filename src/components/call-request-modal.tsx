@@ -13,6 +13,7 @@ import {
   telegramReady,
 } from "@/components/consult-form";
 import { ThanksFigure, thanksLeaf } from "@/components/thanks-art";
+import { sendLead } from "@/lib/lead";
 import { tie } from "@/lib/tie";
 
 type Path = "soon" | "plan";
@@ -357,6 +358,19 @@ export function CallRequestModal({ topic, onClose }: { topic: string; onClose: (
     setError("");
     setSent(true);
     setStep("done");
+    const zoneLabel = zones.find((item) => item.id === zone)?.label ?? zone;
+    void sendLead({
+      form: `Модалка «${topic}»`,
+      fields: [
+        ["Формат", path === "plan" ? "Запланировать консультацию" : "Связаться как можно скорее"],
+        ["Дата", path === "plan" && date ? `${date.getDate()} ${monthsGenitive[date.getMonth()]} ${date.getFullYear()}` : ""],
+        ["Время", path === "plan" && time ? `${time}, ${zoneLabel}` : ""],
+        ["Имя", name.trim()],
+        ["Способ связи", channel === "call" ? "Звонок" : "Мессенджер"],
+        [channel === "call" ? "Телефон" : "WhatsApp", phone.trim() ? `+${channel === "call" ? country.dial : phoneCode || country.dial} ${phone}` : ""],
+        ["Telegram", telegram.trim() ? (isNickname(telegram) ? telegram : `+${telegramCode} ${telegram}`) : ""],
+      ],
+    });
   }
 
   const cells = monthCells(cursor.year, cursor.month);

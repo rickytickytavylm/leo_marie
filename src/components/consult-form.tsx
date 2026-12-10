@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type FocusEvent, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "@/lib/base-path";
+import { sendLead } from "@/lib/lead";
 import { tie } from "@/lib/tie";
 
 type Channel = "call" | "messenger";
@@ -588,6 +589,16 @@ export function ConsultForm() {
     }
     setError("");
     setSent(true);
+    void sendLead({
+      form: "Заявка с главной",
+      fields: [
+        ["Имя", name.trim()],
+        ["Способ связи", channel === "call" ? "Звонок" : "Мессенджер"],
+        ["Телефон", channel === "call" && phone.trim() ? `+${country.dial} ${phone}` : ""],
+        ["Telegram", channel === "messenger" && telegram.trim() ? (isNickname(telegram) ? telegram : `+${telegramCode} ${telegram}`) : ""],
+        ["WhatsApp", channel === "messenger" && phone.trim() ? `+${phoneCode || country.dial} ${phone}` : ""],
+      ],
+    });
   }
 
   return (

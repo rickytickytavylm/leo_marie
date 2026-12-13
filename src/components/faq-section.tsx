@@ -67,6 +67,7 @@ function trimSpacer(spacer: HTMLDivElement | null) {
 }
 
 function holdQuestion(button: HTMLButtonElement, spacer: HTMLDivElement | null, locking: { current: boolean }) {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
   const top = button.getBoundingClientRect().top;
   const scroller = document.documentElement;
   let lastHeight = scroller.scrollHeight;

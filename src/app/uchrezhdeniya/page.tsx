@@ -4,8 +4,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Все учреждения — Leo",
-  description: "Лицензированные учреждения: фильтр по типу, зависимости, программе и возрасту.",
+  title: "Проверенные реабилитационные центры и детокс-клиники в Москве и области",
+  description:
+    "Проверенные реабилитационные центры и детокс-клиники в Москве и Московской области. Подбор по типу помощи, зависимости, программе и возрасту. Бесплатная консультация.",
 };
 
 export default function InstitutionsPage() {

@@ -30,7 +30,7 @@ export function SiteFooter() {
         <div className="flex max-w-[538px] flex-col items-start gap-5">
           <div className="flex flex-col gap-3">
             <h2 className="text-[28px] leading-8 font-medium">{tie(topic)}</h2>
-            <p className="text-16 text-[#5e6062]">{tie("Подберем лицензированное учреждение для работы с зависимостью")}</p>
+            <p className="text-16 text-[#5e6062]">{tie("Подберем проверенное учреждение для работы с зависимостью")}</p>
           </div>
           <ConsultButton />
         </div>

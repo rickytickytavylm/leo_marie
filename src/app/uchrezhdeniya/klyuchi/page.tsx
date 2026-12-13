@@ -4,9 +4,9 @@ import { CenterPage } from "@/components/center-page";
 import { klyuchiCenter } from "@/content/centers/klyuchi";
 
 export const metadata: Metadata = {
-  title: "Реабилитационный центр в Подмосковье — Leo",
+  title: "Реабилитационный центр «Ключи» в Подмосковье",
   description:
-    "Загородный реабилитационный центр в Подмосковье. Алкогольная, наркотическая и игровая зависимость, авторская программа, от 120 000 ₽ в месяц.",
+    "Загородный реабилитационный центр «Ключи» в Подмосковье. Лечение алкогольной, наркотической и игровой зависимости, авторская программа, от 120 000 ₽ в месяц.",
 };
 
 export default function KlyuchiCenterPage() {

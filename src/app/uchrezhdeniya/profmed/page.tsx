@@ -4,9 +4,9 @@ import { CenterPage } from "@/components/center-page";
 import { profmedCenter } from "@/content/centers/profmed";
 
 export const metadata: Metadata = {
-  title: "Детокс клиника в Химках — Leo",
+  title: "Детокс-клиника «Профмед» в Химках — вывод из запоя и снятие ломки",
   description:
-    "Детоксикация в клинике в Химках: вывод из запоя и снятие ломки, стационар и выезд врача примерно за 30 минут. От 5 500 ₽.",
+    "Детоксикация в клинике «Профмед» в Химках: вывод из запоя, снятие ломки, стационар и выезд врача на дом примерно за 30 минут. От 5 500 ₽.",
 };
 
 export default function ProfmedPage() {

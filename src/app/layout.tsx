@@ -19,9 +19,45 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Leo — проверенные реабилитационные центры",
+  metadataBase: new URL("https://leohelp.ru"),
+  title: {
+    default: "Leo — подбор проверенных реабилитационных центров в Москве и области",
+    template: "%s | Leo",
+  },
   description:
-    "Подбор проверенных реабилитационных центров для лечения и восстановления при зависимостях.",
+    "Бесплатный анонимный подбор проверенных реабилитационных центров в Москве и Московской области. Помощь при алкогольной, наркотической и игровой зависимости, программы для подростков, детокс и реабилитация.",
+  keywords: [
+    "реабилитационный центр",
+    "подбор реабилитационного центра",
+    "реабилитация наркозависимых",
+    "реабилитация алкозависимых",
+    "реабилитационный центр Москва",
+    "реабилитационный центр Подмосковье",
+    "анонимная реабилитация",
+    "реабилитация подростков",
+    "лечение игровой зависимости",
+    "реабилитация Троицк",
+    "реабилитация Химки",
+    "центр 12 шагов",
+    "вывод из запоя",
+    "детокс",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    siteName: "Leo",
+    title: "Leo — подбор проверенных реабилитационных центров",
+    description:
+      "Бесплатный анонимный подбор реабилитационных центров в Москве и области. Алкогольная, наркотическая, игровая зависимость, программы для подростков.",
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "Leo — подбор реабилитационных центров" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Leo — подбор проверенных реабилитационных центров",
+    description:
+      "Бесплатный анонимный подбор реабилитационных центров в Москве и области.",
+    images: ["/brand/og-image.png"],
+  },
   icons: {
     icon: [
       { url: asset("/favicon-v11.svg"), type: "image/svg+xml", sizes: "any" },
@@ -49,6 +85,34 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="keep-top-on-reload" strategy="beforeInteractive">
           {`try{history.scrollRestoration="manual"}catch(e){}var nav=performance.getEntriesByType("navigation")[0];if(nav&&nav.type==="reload"){if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0)}`}
         </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://leohelp.ru/#org",
+                  name: "Leo",
+                  url: "https://leohelp.ru",
+                  logo: "https://leohelp.ru/brand/leo-apple.png",
+                  description:
+                    "Бесплатный анонимный подбор проверенных реабилитационных центров в Москве и Московской области",
+                  areaServed: "RU",
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://leohelp.ru/#site",
+                  url: "https://leohelp.ru",
+                  name: "Leo — подбор реабилитационных центров",
+                  publisher: { "@id": "https://leohelp.ru/#org" },
+                  inLanguage: "ru",
+                },
+              ],
+            }),
+          }}
+        />
         <div className="overflow-x-clip">{children}</div>
       </body>
     </html>

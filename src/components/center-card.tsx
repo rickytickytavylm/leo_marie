@@ -39,8 +39,8 @@ export const catalogCenters: CatalogCenter[] = [
     href: "/uchrezhdeniya/skylab",
   },
   {
-    title: "Образовательный центр в Троицке",
-    titleLines: ["Образовательный центр", "в Троицке"],
+    title: "Реабилитационный центр для подростков в Троицке",
+    titleLines: ["Реабилитационный центр", "для подростков в Троицке"],
     course: "Курс от 1 месяца",
     place: "Московская область",
     slides: [

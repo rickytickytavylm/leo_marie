@@ -47,6 +47,19 @@ export function CenterPage({ center }: { center: CenterPageData }) {
 
   return (
     <div className="mx-auto mt-6 w-full max-w-[1200px] px-0 pb-16 max-[1439px]:px-4 min-[1440px]:pb-[80px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: center.title,
+            description: center.about.lead,
+            areaServed: center.region,
+            provider: { "@id": "https://leohelp.ru/#org" },
+          }),
+        }}
+      />
       <GalleryCollage center={center} onOpen={() => setGalleryOpen(true)} />
 
       <div className="mt-8 flex flex-col gap-6 min-[1100px]:flex-row min-[1100px]:items-start min-[1100px]:justify-between min-[1100px]:gap-8">

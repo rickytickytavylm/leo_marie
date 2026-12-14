@@ -49,3 +49,22 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Ping IndexNow
+        if: always()
+        run: |
+          sleep 10
+          curl -s -X POST "https://yandex.com/indexnow" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "host": "leohelp.ru",
+              "key": "2e9a2791edb2396ec8047a877967e7ea",
+              "keyLocation": "https://leohelp.ru/2e9a2791edb2396ec8047a877967e7ea.txt",
+              "urlList": [
+                "https://leohelp.ru/",
+                "https://leohelp.ru/uchrezhdeniya/",
+                "https://leohelp.ru/uchrezhdeniya/skylab/",
+                "https://leohelp.ru/uchrezhdeniya/obraz-mysli/",
+                "https://leohelp.ru/uchrezhdeniya/klyuchi/",
+                "https://leohelp.ru/uchrezhdeniya/profmed/"
+              ]
+            }' || true

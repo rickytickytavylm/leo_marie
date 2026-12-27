@@ -607,7 +607,7 @@ export function ConsultForm() {
         <h2 className="text-40 font-medium max-md:text-28 md:max-[1439px]:text-[32px] md:max-[1439px]:leading-[40px]">
           {tie("Расскажите о своей проблеме, и мы подберем профильное учреждение")}
         </h2>
-        <p className="text-16 text-[#737577]">{tie("Консультация бесплатна и анонимна")}</p>
+        <p className="text-16 text-[#737577]">{tie("Консультация по подбору бесплатна")}</p>
       </div>
 
       <div className="pointer-events-none absolute top-[-23px] left-[1236px] hidden h-[243.212px] w-[271.782px] items-center justify-center min-[1440px]:flex">

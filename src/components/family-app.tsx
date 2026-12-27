@@ -80,42 +80,6 @@ function StoreLabel({ kicker, name }: { kicker: string; name: string }) {
   );
 }
 
-function GooglePlayIcon() {
-  return (
-    <svg width="18" height="20" viewBox="11.5 8.4 29.2 31.2" aria-hidden className="h-6 w-[22px] shrink-0 min-[1440px]:h-7 min-[1440px]:w-[26px]">
-      <defs>
-        <linearGradient id="play-blue" x1="26.1597" y1="10.4519" x2="6.02366" y2="30.5879" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#00A0FF" />
-          <stop offset="0.01" stopColor="#00A1FF" />
-          <stop offset="0.26" stopColor="#00BEFF" />
-          <stop offset="0.51" stopColor="#00D2FF" />
-          <stop offset="0.76" stopColor="#00DFFF" />
-          <stop offset="1" stopColor="#00E3FF" />
-        </linearGradient>
-        <linearGradient id="play-yellow" x1="40.6" y1="24" x2="11.57" y2="24" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#FFE000" />
-          <stop offset="0.41" stopColor="#FFBD00" />
-          <stop offset="0.78" stopColor="#FFA500" />
-          <stop offset="1" stopColor="#FF9C00" />
-        </linearGradient>
-        <linearGradient id="play-red" x1="29.8" y1="26.76" x2="2.48" y2="54.06" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#FF3A44" />
-          <stop offset="1" stopColor="#C31162" />
-        </linearGradient>
-        <linearGradient id="play-green" x1="8.76" y1="0.22" x2="20.95" y2="12.41" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#32A071" />
-          <stop offset="0.48" stopColor="#15CF74" />
-          <stop offset="1" stopColor="#00F076" />
-        </linearGradient>
-      </defs>
-      <path d="M12.5277 9.04787C12.1322 9.51541 11.9305 10.1164 11.9637 10.7279V37.2719C11.9228 37.8843 12.1255 38.4881 12.5277 38.9519L12.6117 39.0479L27.4797 24.1799V23.8199L12.6117 8.96387L12.5277 9.04787Z" fill="url(#play-blue)" />
-      <path d="M32.4 29.1353L27.48 24.1793V23.8193L32.4 18.8633L32.508 18.9353L38.4 22.2713C40.08 23.2193 40.08 24.7793 38.4 25.7393L32.532 29.0753L32.4 29.1353Z" fill="url(#play-yellow)" />
-      <path d="M32.5438 29.064L27.4798 24L12.5278 38.952C12.8669 39.2538 13.3009 39.4275 13.7547 39.4428C14.2084 39.4582 14.6531 39.3142 15.0118 39.036L32.5438 29.064Z" fill="url(#play-red)" />
-      <path d="M32.5438 18.9358L15.0118 8.97577C14.6555 8.69366 14.211 8.54624 13.7567 8.55941C13.3024 8.57257 12.8673 8.7455 12.5278 9.04777L27.4798 23.9998L32.5438 18.9358Z" fill="url(#play-green)" />
-    </svg>
-  );
-}
-
 function AppStoreIcon() {
   return (
     <svg width="16" height="20" viewBox="12 9 22 28" aria-hidden className="h-6 w-5 shrink-0 fill-current min-[1440px]:h-7 min-[1440px]:w-6">
@@ -127,7 +91,7 @@ function AppStoreIcon() {
 
 export function FamilyAppSection() {
   return (
-    <section className="relative mt-20 overflow-hidden bg-[#fdfdfd] px-4 md:max-[1439px]:mt-20 min-[1440px]:mt-[106px] min-[1440px]:h-[637px] min-[1440px]:px-0 min-[1440px]:pb-2">
+    <section id="recovery" className="relative mt-20 overflow-hidden bg-[#fdfdfd] px-4 md:max-[1439px]:mt-20 min-[1440px]:mt-[106px] min-[1440px]:h-[637px] min-[1440px]:px-0 min-[1440px]:pb-2">
       <div className="min-[1440px]:absolute min-[1440px]:top-[14px] min-[1440px]:left-[120px] min-[1440px]:w-[496px]">
         <h2 className="text-40 font-medium max-md:text-28 md:max-[1439px]:text-[32px] md:max-[1439px]:leading-[40px]">
           {tie("Помогаем тем, кто рядом")}
@@ -199,10 +163,6 @@ export function FamilyAppSection() {
       </div>
 
       <div className="relative z-10 mt-2 flex flex-wrap justify-center gap-2 min-[1440px]:absolute min-[1440px]:top-[515px] min-[1440px]:left-[120px] min-[1440px]:mt-0 min-[1440px]:justify-start min-[1440px]:gap-[14px]">
-        <a href={appStore} target="_blank" rel="noopener noreferrer" aria-label="Скачать в Google Play" className={storeButtonClass}>
-          <GooglePlayIcon />
-          <StoreLabel kicker="Скачать из" name="Google Play" />
-        </a>
         <a href={appStore} target="_blank" rel="noopener noreferrer" aria-label="Загрузить в App Store" className={storeButtonClass}>
           <AppStoreIcon />
           <StoreLabel kicker="Загрузите в" name="App Store" />

@@ -1,3 +1,6 @@
+import { seo, origin, Schema } from "@/lib/seo";
+import { GuideLinks } from "@/components/guides";
+import { posts } from "@/content/guides";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
@@ -16,12 +19,7 @@ import { SupportStages } from "@/components/support-stages";
 import { asset } from "@/lib/base-path";
 import { tie } from "@/lib/tie";
 
-const stats: { value: string; label: string; desktopLines?: [string, string] }[] = [
-  { value: "3 000 +", label: "семей получили профильную помощь" },
-  { value: "6 000 +", label: "зависимых прошедших лечение" },
-  { value: "24/7", label: "на связи в сложной ситуации", desktopLines: ["на связи", "в сложной ситуации"] },
-  { value: "86%", label: "удачно подобранных учреждений" },
-];
+export const metadata = seo("/", "Подбор реабилитационного центра в Москве и области", "Бесплатный подбор центров для взрослых и подростков при алкогольной, наркотической и игровой зависимости. Сравните цены, программы и условия проживания.");
 
 export default function HomePage() {
   // Read on each render so the dev server picks up edits to the boot script.
@@ -52,7 +50,7 @@ export default function HomePage() {
           <div className="relative z-10 flex h-full w-full items-center justify-center px-4 max-[1439px]:py-8 min-[1440px]:items-start min-[1440px]:px-0 min-[1440px]:pt-[198px]">
             <div id="podbor" className="flex w-full max-w-[34rem] flex-col items-center gap-8 min-[1440px]:max-w-[754px] min-[1440px]:gap-[42px]">
               <h1 className="w-full text-center text-48 font-medium max-[1439px]:text-[32px] max-[1439px]:leading-[38px] max-md:text-[30px] max-md:leading-[36px] max-md:tracking-[-0.02em]">
-                {tie("Проверенные реабилитационные центры для восстановления при зависимостях")}
+                {tie("Подбор реабилитационного центра в Москве и области")}
               </h1>
               <AudienceTabs />
               <a
@@ -68,25 +66,9 @@ export default function HomePage() {
       </section>
       <script dangerouslySetInnerHTML={{ __html: heroFieldBoot }} />
 
-      <section className="grid grid-cols-2 gap-6 px-[120px] max-[1439px]:px-4 min-[1440px]:flex min-[1440px]:justify-between">
-        {stats.map((item) => (
-          <div key={item.value} className="flex w-full flex-col items-center gap-[2px] min-[1440px]:w-[220px]">
-            <p className="text-32 font-medium">{item.value}</p>
-            <p className="w-full text-center text-16 text-[#737577] min-[1440px]:w-[220px]">
-              {item.desktopLines ? (
-                <>
-                  {tie(item.desktopLines[0])}
-                  <br className="hidden min-[1440px]:inline" />
-                  <span className="min-[1440px]:hidden"> </span>
-                  {tie(item.desktopLines[1])}
-                </>
-              ) : (
-                tie(item.label)
-              )}
-            </p>
-          </div>
-        ))}
-      </section>
+      <Schema data={{"@type":"Service",name:"Подбор реабилитационного центра",url:origin+"/",provider:{"@id":origin+"/#org"},areaServed:["Москва","Московская область"]}}/>
+      <GuideLinks/>
+      <p className="mx-auto mt-5 max-w-[1232px] px-4 text-16 text-[#52617a]">Сравните программы для взрослых и подростков в Москве и Московской области. Подбор бесплатный.</p>
 
       <section id="situacii" className="mt-20 px-[120px] max-[1439px]:px-4 md:max-[1439px]:mt-20 min-[1440px]:mt-[120px]">
         <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 min-[1440px]:gap-[52px]">
@@ -94,7 +76,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-6 min-[1440px]:flex-row min-[1440px]:gap-[24px]">
             <SituationCard
               title="Детокс"
-              text={tie("Клиники и стационары с медицинским наблюдение для безопасного выхода из острого состояния")}
+              text={tie("Клиники и стационары с медицинским наблюдением")}
               image="/desktop/detox.webp"
               imageClassName="top-[-42px] left-[-254px] h-[621px] w-[1043px]"
               imageWidth={966}
@@ -105,7 +87,7 @@ export default function HomePage() {
             />
             <SituationCard
               title="Реабилитация"
-              text={tie("Программы и центры, где работают с причиной зависимости и помогают вернутся к полноценной жизни")}
+              text={tie("Программы и центры, где работают с причиной зависимости и помогают вернуться к полноценной жизни")}
               image="/desktop/rehab.webp"
               imageClassName="top-0 left-[-189px] h-[527px] w-[790px] object-cover"
               imageWidth={790}
@@ -124,6 +106,7 @@ export default function HomePage() {
       <SelectionCriteria />
       <SupportStages />
       <FamilyAppSection />
+      <GuideLinks items={posts} heading="Блог для близких" />
       <FaqSection />
     </main>
     <SiteFooter />

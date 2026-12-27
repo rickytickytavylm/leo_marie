@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { tie } from "@/lib/tie";
 
-export const metadata: Metadata = {
-  title: "Политика обработки персональных данных — Leo",
-  description: "Оператор персональных данных сервиса Leo: MelniApps LLS",
-};
+export const metadata = seo("/politika/", "Политика обработки персональных данных", "Оператор персональных данных сервиса Leo: MelniApps LLS");
 
 export default function PrivacyPage() {
   return (

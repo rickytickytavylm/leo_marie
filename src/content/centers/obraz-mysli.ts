@@ -2,7 +2,7 @@ import type { CenterPageData } from "@/content/centers/types";
 
 export const obrazMysliCenter: CenterPageData = {
   title: "Реабилитационный центр для подростков «Образ Мысли» в Троицке",
-  region: "Московская область",
+  region: "Новая Москва",
   facts: [
     { label: "Для кого:", value: "подростки 14–17 лет" },
     { label: "Формат:", value: "с проживанием" },

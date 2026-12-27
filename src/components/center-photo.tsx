@@ -76,7 +76,8 @@ export function CenterPhoto({
               alt=""
               src={asset(mobilePhoto(slide.src))}
               decoding="async"
-              fetchPriority={slideIndex === 0 ? "high" : "low"}
+              loading="lazy"
+              fetchPriority={slideIndex === 0 ? "auto" : "low"}
               className={`h-full w-full object-cover object-center transition-opacity duration-500 ease-out ${
                 slideIndex === index ? "relative z-10 opacity-100" : "opacity-0"
               }`}

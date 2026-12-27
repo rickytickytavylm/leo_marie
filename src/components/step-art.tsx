@@ -338,7 +338,7 @@ function CriterionPill({ label, clear, grain }: { label: string; clear: boolean;
       }}
     >
       <span
-        data-part="pill-label"
+        data-part="pill-label" data-label={label}
         className="whitespace-nowrap"
         style={{
           fontSize: 12.66,
@@ -347,7 +347,6 @@ function CriterionPill({ label, clear, grain }: { label: string; clear: boolean;
           opacity: clear ? 1 : 0.07,
         }}
       >
-        {label}
       </span>
       <span
         data-part="status"

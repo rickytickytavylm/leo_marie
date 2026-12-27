@@ -3,7 +3,7 @@ import type { CenterPageData } from "@/content/centers/types";
 const cover = "absolute inset-0";
 
 export const klyuchiCenter: CenterPageData = {
-  title: "Реабилитационный центр",
+  title: "Реабилитационный центр «Ключи» в Подмосковье",
   region: "Подмосковье",
   facts: [
     { label: "Направления:", value: "алкоголизм, наркомания, игровая" },

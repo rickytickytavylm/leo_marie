@@ -36,6 +36,7 @@ jobs:
         env:
           GITHUB_PAGES: "1"
           NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
+      - run: python3 scripts/check-seo.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .next-pages
@@ -49,22 +50,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-      - name: Ping IndexNow
-        if: always()
+      - name: Notify IndexNow after successful production deployment
+        if: success() && startsWith(steps.deployment.outputs.page_url, 'https://leohelp.ru/')
+        continue-on-error: true
         run: |
-          sleep 10
-          curl -s -X POST "https://yandex.com/indexnow" \
-            -H "Content-Type: application/json" \
-            -d '{
-              "host": "leohelp.ru",
-              "key": "2e9a2791edb2396ec8047a877967e7ea",
-              "keyLocation": "https://leohelp.ru/2e9a2791edb2396ec8047a877967e7ea.txt",
-              "urlList": [
-                "https://leohelp.ru/",
-                "https://leohelp.ru/uchrezhdeniya/",
-                "https://leohelp.ru/uchrezhdeniya/skylab/",
-                "https://leohelp.ru/uchrezhdeniya/obraz-mysli/",
-                "https://leohelp.ru/uchrezhdeniya/klyuchi/",
-                "https://leohelp.ru/uchrezhdeniya/profmed/"
-              ]
-            }' || true
+          curl -fsS --retry 3 https://leohelp.ru/sitemap.xml -o /tmp/leo-sitemap.xml
+          python3 - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          key = "2e9a2791edb2396ec8047a877967e7ea"
+          urls = [e.text for e in ET.parse("/tmp/leo-sitemap.xml").iterfind(".//{*}loc") if e.text.startswith("https://leohelp.ru/")]
+          assert urls
+          with open("/tmp/indexnow.json", "w") as f:
+              json.dump(dict(host="leohelp.ru", key=key, keyLocation=f"https://leohelp.ru/{key}.txt", urlList=urls), f)
+          PY
+          curl -fsS --max-time 25 -H 'Content-Type: application/json' --data-binary @/tmp/indexnow.json https://yandex.com/indexnow

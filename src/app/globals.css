@@ -385,3 +385,6 @@
   }
 }
 
+
+/* Decorative animated labels, repeated for seamless scrolling. */
+[data-part="pill-label"]::before { content: attr(data-label); }

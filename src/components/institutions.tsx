@@ -148,7 +148,7 @@ function CheckFilter({
       type="button"
       aria-pressed={checked}
       onClick={onChange}
-      className="group flex h-[44px] min-w-0 flex-1 items-center justify-between rounded-[10px] bg-[rgba(36,74,127,0.04)] px-[12px] text-left"
+      className="group flex min-h-[48px] min-w-0 min-[1100px]:flex-1 items-center justify-between rounded-[10px] bg-[rgba(36,74,127,0.04)] px-[12px] text-left"
     >
       <span className="text-13 text-[#27292d] opacity-60 min-[1100px]:whitespace-nowrap">{label}</span>
       <FilterCheckbox checked={checked} />
@@ -181,7 +181,7 @@ function CallBanner({ compact = false }: { compact?: boolean }) {
           Запланируйте звонок, чтобы&nbsp;не&nbsp;ошибиться с&nbsp;выбором
         </h2>
         <p className={compact ? "text-[14px] leading-[20px] opacity-60" : "text-16 opacity-60"}>
-          На бесплатной и анонимной консультации погрузимся в&nbsp;Вашу проблему и&nbsp;подберем подходящее учреждение
+          На бесплатной консультации погрузимся в&nbsp;Вашу проблему и&nbsp;подберем подходящее учреждение
         </p>
       </div>
       <div
@@ -241,9 +241,9 @@ export function Institutions() {
 
   return (
     <div className="mt-6 px-[120px] max-[1439px]:px-4">
-      <h1 className="text-40 font-medium max-md:text-28 md:max-[1439px]:text-[32px] md:max-[1439px]:leading-[40px]">Все учреждения</h1>
+      <h1 className="text-40 font-medium max-md:text-28 md:max-[1439px]:text-[32px] md:max-[1439px]:leading-[40px]">Реабилитационные центры и клиники Москвы и области</h1>
       <form
-        className="relative z-20 mt-8 hidden w-full flex-col gap-[20px] rounded-[13px] bg-white px-4 py-[23px] min-[1440px]:px-[21px]"
+        className="relative z-20 mt-8 flex w-full flex-col gap-[20px] rounded-[13px] bg-white px-4 py-[23px] min-[1440px]:px-[21px]"
         onSubmit={(event) => {
           event.preventDefault();
           setApplied(draft);
@@ -297,7 +297,7 @@ export function Institutions() {
               setApplied(emptyFilters);
               setOpenMenu(null);
             }}
-            className="flex items-center gap-[4px] rounded-[12px] px-[12px] py-[9px] text-16 text-[#27292d] disabled:opacity-40"
+            className="flex items-center gap-[4px] rounded-[12px] px-1 py-[9px] text-[14px] md:text-16 text-[#27292d] disabled:opacity-40"
           >
             <img alt="" src={asset("/icons/filter.svg")} width={20} height={20} />
             Очистить фильтр
@@ -305,7 +305,7 @@ export function Institutions() {
           <button
             type="submit"
             disabled={!canFilter}
-            className="lime-control flex h-[42px] w-[142px] items-center justify-center rounded-[8px] px-[20px] text-16"
+            className="lime-control flex h-[42px] w-[112px] md:w-[142px] items-center justify-center rounded-[8px] px-[20px] text-16"
           >
             Применить
           </button>

@@ -67,8 +67,6 @@ export default function HomePage() {
       <script dangerouslySetInnerHTML={{ __html: heroFieldBoot }} />
 
       <Schema data={{"@type":"Service",name:"Подбор реабилитационного центра",url:origin+"/",provider:{"@id":origin+"/#org"},areaServed:["Москва","Московская область"]}}/>
-      <GuideLinks/>
-      <p className="mx-auto mt-5 max-w-[1232px] px-4 text-16 text-[#52617a]">Сравните программы для взрослых и подростков в Москве и Московской области. Подбор бесплатный.</p>
 
       <section id="situacii" className="mt-20 px-[120px] max-[1439px]:px-4 md:max-[1439px]:mt-20 min-[1440px]:mt-[120px]">
         <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 min-[1440px]:gap-[52px]">
@@ -99,6 +97,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <GuideLinks/>
+      <p className="mx-auto mt-5 max-w-[1232px] px-4 text-16 text-[#52617a]">Сравните программы для взрослых и подростков в Москве и Московской области. Подбор бесплатный.</p>
 
       <RecoverySteps />
       <LicensedCenters />

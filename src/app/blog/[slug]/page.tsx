@@ -1,3 +1,4 @@
+import { picture } from "@/content/covers";
 import { notFound } from "next/navigation";
 import { posts as entries, route } from "@/content/guides";
 import { GuidePage } from "@/components/guides";
@@ -14,7 +15,7 @@ async function getGuide({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const g = await getGuide(props);
-  return seo(route(g), g.title, g.description, g.article);
+  return seo(route(g), g.title, g.description, g.article, picture(g)[0]);
 }
 export default async function Page(props: Props) {
   return <GuidePage guide={await getGuide(props)} />;

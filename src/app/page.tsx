@@ -1,6 +1,6 @@
 import { seo, origin, Schema } from "@/lib/seo";
-import { GuideLinks } from "@/components/guides";
-import { posts } from "@/content/guides";
+import { Journal, Topics } from "@/components/journal";
+
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
@@ -67,7 +67,6 @@ export default function HomePage() {
       <script dangerouslySetInnerHTML={{ __html: heroFieldBoot }} />
 
       <Schema data={{"@type":"Service",name:"Подбор реабилитационного центра",url:origin+"/",provider:{"@id":origin+"/#org"},areaServed:["Москва","Московская область"]}}/>
-
       <section id="situacii" className="mt-20 px-[120px] max-[1439px]:px-4 md:max-[1439px]:mt-20 min-[1440px]:mt-[120px]">
         <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 min-[1440px]:gap-[52px]">
           <h2 className="text-40 font-medium max-md:text-28 md:max-[1439px]:text-[32px] md:max-[1439px]:leading-[40px]">{tie("Помощь с учётом вашей ситуации")}</h2>
@@ -95,11 +94,9 @@ export default function HomePage() {
               action="Подобрать реабилитацию"
             />
           </div>
+          <Topics/>
         </div>
       </section>
-
-      <GuideLinks/>
-      <p className="mx-auto mt-5 max-w-[1232px] px-4 text-16 text-[#52617a]">Сравните программы для взрослых и подростков в Москве и Московской области. Подбор бесплатный.</p>
 
       <RecoverySteps />
       <LicensedCenters />
@@ -107,7 +104,7 @@ export default function HomePage() {
       <SelectionCriteria />
       <SupportStages />
       <FamilyAppSection />
-      <GuideLinks items={posts} heading="Блог для близких" />
+      <Journal/>
       <FaqSection />
     </main>
     <SiteFooter />

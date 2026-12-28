@@ -10,6 +10,7 @@ const links = [
   { label: "Центры", href: "/uchrezhdeniya" },
   { label: "Помощь", href: "/#situacii" },
   { label: "Как проверяем", href: "/#pro-podbor" },
+  { label: "Журнал", href: "/blog/" },
   { label: "Консультация", href: "/#zayavka" },
 ];
 
@@ -143,7 +144,7 @@ export function SiteHeader({
       >
         <div className="flex w-full max-w-[1200px] items-center justify-between md:h-[44px]">
           {logo}
-          <nav aria-label="Разделы" className="hidden items-center gap-6 min-[1100px]:gap-[42px] md:flex">
+          <nav aria-label="Разделы" className="hidden items-center gap-3 min-[960px]:gap-6 min-[1100px]:gap-[38px] md:flex">
             {links.map((link) => (
               <Link key={link.href} href={link.href} className="text-16 text-[#27292d]">
                 {link.label}

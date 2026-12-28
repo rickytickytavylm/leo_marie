@@ -9,7 +9,7 @@ const sections = [
   { label: "Помощь по ситуации", href: "/#situacii" },
   { label: "Шаги выздоровления", href: "/#shagi" },
   { label: "Центры", href: "/uchrezhdeniya" },
-  { label: "Блог для близких", href: "/blog/" },
+  { label: "Журнал Leo", href: "/blog/" },
   { label: "Как проверяем", href: "/#pro-podbor" },
   { label: "Консультация", href: "/#zayavka" },
 ];

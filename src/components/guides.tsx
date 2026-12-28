@@ -1,37 +1,15 @@
 import Link from "next/link";
-import { type Guide, posts, route, sources, topics } from "@/content/guides";
+import { type Guide, posts, route, sources } from "@/content/guides";
 import { centers } from "@/content/centers";
 import { Crumbs, origin, Schema } from "@/lib/seo";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 
-export function GuideLinks({
-  items = topics,
-  heading = "По какой теме нужна помощь?",
-}: {
-  items?: Guide[];
-  heading?: string;
-}) {
-  return (
-    <section className="mx-auto mt-20 max-w-[1232px] px-4">
-      <h2 className="text-28 font-medium md:text-40">{heading}</h2>
-      <div className="mt-7 grid gap-3 md:grid-cols-2">
-        {items.map((g) => (
-          <Link
-            key={g.slug}
-            href={route(g)}
-            className="flex items-center justify-between gap-5 rounded-2xl bg-[#eef2f9] px-5 py-5 text-18 font-medium transition-colors hover:bg-[#dce7fa] md:px-7 md:text-24"
-          >
-            {g.article ? g.title : g.label}
-            <span aria-hidden>↗</span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
+import { Journal, Magazine, Topics } from "./journal";
+export function GuideLinks(){return <div className="journal-more"><Topics/></div>}
 export function GuidePage({ guide: g }: { guide?: Guide }) {
-  const title = g?.title ?? "Блог Leo для семей";
+  if (!g || g.article) return <Magazine story={g}/>;
+  const title = g.title;
   const path = g ? route(g) : "/blog/";
   const url = origin + path;
   const blog: [string, string] = ["Блог", "/blog/"];
@@ -181,10 +159,7 @@ export function GuidePage({ guide: g }: { guide?: Guide }) {
             </div>
           )}
         </div>
-        <GuideLinks
-          items={g && !g.article ? posts : topics}
-          heading={g && !g.article ? "Материалы для семьи" : "Выбор программы"}
-        />
+        <Journal/>
       </main>
       <SiteFooter />
     </>

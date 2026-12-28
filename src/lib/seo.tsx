@@ -7,9 +7,10 @@ export function seo(
   title: string,
   description: string,
   article = false,
+  image = "/brand/og-image.png",
 ): Metadata {
   const url = origin + path;
-  const images = [origin + "/brand/og-image.png"];
+  const images = [origin + image];
   return {
     title: { absolute: title + " | Leo" },
     description,

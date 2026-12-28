@@ -1,14 +1,14 @@
-import { klyuchiCenter } from "@/content/centers/klyuchi";
-import { obrazMysliCenter } from "@/content/centers/obraz-mysli";
-import { profmedCenter } from "@/content/centers/profmed";
-import { skylabCenter } from "@/content/centers/skylab";
+import { podmoskoveCenter } from "@/content/centers/podmoskove";
+import { teenCenter } from "@/content/centers/podrostki";
+import { himkiCenter } from "@/content/centers/himki";
+import { troitskCenter } from "@/content/centers/troitsk";
 import type { CenterPageData } from "@/content/centers/types";
 
 export const centers = {
-  klyuchi: klyuchiCenter,
-  "obraz-mysli": obrazMysliCenter,
-  profmed: profmedCenter,
-  skylab: skylabCenter,
+  podmoskove: podmoskoveCenter,
+  "podrostki": teenCenter,
+  himki: himkiCenter,
+  troitsk: troitskCenter,
 } satisfies Record<string, CenterPageData>;
 
 export type CenterSlug = keyof typeof centers;

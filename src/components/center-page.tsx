@@ -54,7 +54,7 @@ export function CenterPage({ center }: { center: CenterPageData }) {
           <header className="order-1 flex flex-col gap-[16px] min-[1100px]:border-b min-[1100px]:border-[rgba(0,0,0,0.04)] min-[1100px]:pb-[32px] min-[1100px]:order-none">
             <div className="flex flex-col gap-[6px]">
               <h1 className="text-28 font-medium">{tie(center.title)}</h1>
-              <p className="text-18">{center.region}</p>
+              {!center.title.includes(center.region) && <p className="text-18">{center.region}</p>}
             </div>
             <CallRequestButton
               label="Выбрать центр"

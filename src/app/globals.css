@@ -456,9 +456,29 @@
  .journal-card{border-radius:18px}
  .journal-text{padding:17px 19px 23px}
  .journal-text h3{font-size:24px;margin-top:8px}
- .journal-card:not(:first-child),.short .journal-card{display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:12px;padding:13px;align-items:center}
- .journal-card:not(:first-child) .journal-cover,.short .journal-cover{order:2;aspect-ratio:1;align-self:stretch;border-radius:12px;width:100%;min-height:95px}
- .journal-card:not(:first-child) .journal-text,.short .journal-text{padding:2px 0 2px 3px}
+ /* Keep compact links in normal flow. Only the thumbnail clips its image. */
+ .journal-card:not(:first-child),.short .journal-card{
+   display:flex;
+   flex-flow:row-reverse nowrap;
+   flex:none;
+   align-items:center;
+   gap:12px;
+   padding:13px;
+   overflow:visible;
+ }
+ .journal-card:not(:first-child) .journal-cover,.short .journal-cover{
+   --thumb:clamp(84px,26vw,144px);
+   width:var(--thumb);
+   height:var(--thumb);
+   flex:none;
+   border-radius:12px;
+ }
+ .journal-card:not(:first-child) .journal-text,.short .journal-text{
+   flex:1 1 auto;
+   min-width:0;
+   overflow-wrap:anywhere;
+   padding:2px 0 2px 3px;
+ }
  .journal-card:not(:first-child) h3,.short .journal-card h3{font-size:clamp(17px,4.85vw,21px);line-height:1.2}
  .journal-card:not(:first-child) .journal-kicker,.short .journal-kicker{font-size:12px;gap:3px;flex-wrap:wrap}
  .journal-card:not(:first-child) .journal-kicker span,.short .journal-kicker span{display:none}
@@ -496,7 +516,6 @@
  .leo-story figure[data-art]{width:100%}
  .leo-story figure[data-art] img{aspect-ratio:1/1}
  .leo-story figure[data-art="stoimost-reabilitacii"] img{aspect-ratio:1.52}
- .journal-card:not(:first-child) .journal-cover,.short .journal-card .journal-cover{align-self:center;min-height:0}
  .journal-card:not(:first-child) .journal-cover[data-art="stoimost-reabilitacii"]{--focus:100% 50%}
  .journal-grid:not(.short) .journal-card:first-child .journal-cover{aspect-ratio:1.35}
 }
